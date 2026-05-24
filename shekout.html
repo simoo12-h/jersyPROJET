@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout Pro</title>
+<link rel="icon" type="image/jpg" href="https://i.pinimg.com/736x/eb/f1/23/ebf1237289dd55bf635c974fe4d6a8ab.jpg">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  padding:20px;
+}
+
+/* CARD */
+.modal{
+  width:100%;
+  max-width:440px;
+  background:#fff;
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 25px 70px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+/* FORM */
+.form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* PAYMENT OPTIONS */
+.payment--options{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+}
+
+.payment--options button{
+  height:55px;
+  border:none;
+  border-radius:12px;
+  background:#f2f2f2;
+  cursor:pointer;
+  font-weight:700;
+  transition:0.25s;
+}
+
+.payment--options button:hover{
+  transform:translateY(-3px);
+  background:#e6e6e6;
+}
+
+/* SEPARATOR */
+.separator{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#888;
+  font-size:12px;
+}
+
+.separator .line{
+  flex:1;
+  height:1px;
+  background:#ddd;
+}
+
+/* INPUTS */
+.credit-card-info--form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.input_container{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.input_label{
+  font-size:12px;
+  font-weight:600;
+  color:#444;
+}
+
+.input_field{
+  height:45px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  padding:0 12px;
+  outline:none;
+  background:#fafafa;
+  transition:0.2s;
+}
+
+.input_field:focus{
+  border-color:#000;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(0,0,0,0.08);
+}
+
+/* BUTTON */
+.purchase--btn{
+  height:52px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#111,#000);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.purchase--btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* SMALL RESPONSIVE */
+@media(max-width:480px){
+  .payment--options{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="modal">
+
+  <div class="title">Secure Checkout</div>
+
+  <form class="form">
+
+    <!-- PAYMENT OPTIONS -->
+    <div class="payment--options">
+      <button type="button">VISA</button>
+      <button type="button">PayPal</button>
+      <button type="button">MC</button>
+    </div>
+
+    <!-- SEPARATOR -->
+    <div class="separator">
+      <span class="line"></span>
+      <span>or pay with card</span>
+      <span class="line"></span>
+    </div>
+
+    <!-- FORM -->
+    <div class="credit-card-info--form">
+
+      <div class="input_container">
+        <label class="input_label">Card Holder Name</label>
+        <input class="input_field" type="text" placeholder="Full name">
+      </div>
+
+      <div class="input_container">
+        <label class="input_label">Card Number</label>
+        <input class="input_field" type="text" maxlength="19" placeholder="0000 0000 0000 0000">
+      </div>
+
+      <div class="input_container">
+        <label class="input_label">Expiry Date</label>
+        <input class="input_field" type="text" placeholder="MM/YY">
+      </div>
+
+    </div>
+
+    <button class="purchase--btn" type="button">Checkout</button>
+
+  </form>
+</div>
+
+<script>
+document.querySelector(".purchase--btn").addEventListener("click", function () {
+
+  const inputs = document.querySelectorAll(".input_field");
+
+  const name = inputs[0].value.trim();
+  const cardNumber = inputs[1].value.trim();
+  const expiry = inputs[2].value.trim();
+
+  if (!name || !cardNumber || !expiry) {
+    alert("❌ All fields are required.");
+    return;
+  }
+
+  alert("✅ Payment successful!");
+
+  window.location.href = "index.html";
+
+});
+
+</script>
+
+</body>
+</html>
